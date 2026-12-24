@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081327">
+    <meta name="description" content="A little Christmas magic, made just for you.">
+    <title>A Christmas Wish</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="scene" id="scene">
+      <canvas class="snow-canvas" id="snow" aria-hidden="true"></canvas>
+      <canvas class="magic-canvas" id="magic" aria-hidden="true"></canvas>
+      <div class="sky-glow" aria-hidden="true"></div>
+      <div class="moon" aria-hidden="true"><span></span></div>
+      <div class="stars" id="stars" aria-hidden="true"></div>
+      <div class="cloud cloud-one" aria-hidden="true"></div>
+      <div class="cloud cloud-two" aria-hidden="true"></div>
+
+      <main id="home">
+        <section class="hero" aria-labelledby="headline">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> THE MOST WONDERFUL TIME OF THE YEAR</p>
+            <h1 id="headline">A little <em>Christmas</em><br>wish, just for you.</h1>
+            <p class="intro">The stars are listening, the snow is falling, and somewhere up above, Santa is on his way. What would you wish for?</p>
+
+            <div class="wish-actions">
+              <button class="wish-button" id="make-wish" type="button">
+                <span>Make a wish</span><span class="button-star" aria-hidden="true">✧</span>
+              </button>
+            </div>
+            <p class="wish-note">Close your eyes. Pick a star. Make it count.</p>
+            <div class="wish-reveal" id="wish-reveal" aria-live="polite" aria-atomic="true" hidden>
+              <span class="reveal-sparkle" aria-hidden="true">✦</span>
+              <p id="wish-message"></p>
+            </div>
+          </div>
+
+          <div class="tree-scene" role="group" aria-label="Interactive decorated Christmas tree">
+            <div class="tree-halo" aria-hidden="true"></div>
+            <svg class="evergreen-tree" viewBox="0 0 360 520" aria-hidden="true">
+              <defs>
+                <linearGradient id="pine-top" x1="0" x2="1" y1="0" y2="1">
+                  <stop stop-color="#327b50"/>
+                  <stop offset="1" stop-color="#17422f"/>
+                </linearGradient>
+                <linearGradient id="pine-mid" x1="0" x2="1" y1="0" y2="1">
+                  <stop stop-color="#246442"/>
+                  <stop offset="1" stop-color="#103a2d"/>
+                </linearGradient>
+                <linearGradient id="pine-low" x1="0" x2="1" y1="0" y2="1">
+                  <stop stop-color="#1b573a"/>
+                  <stop offset="1" stop-color="#0b3028"/>
+                </linearGradient>
+                <linearGradient id="tree-wood" x1="0" x2="1">
+                  <stop stop-color="#553525"/>
+                  <stop offset=".5" stop-color="#a36a3f"/>
+                  <stop offset="1" stop-color="#4a2d22"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="180" cy="485" rx="112" ry="15" fill="#dbe5e1" opacity=".8"/>
+              <path d="M158 392h44v83h-44z" fill="url(#tree-wood)"/>
+              <g class="branch-tier tier-top">
+                <path d="M180 52c-12 30-28 43-52 60l24-2-36 25 39-9-52 33 55-12-76 43 82-15-18 17 34 14 34-14-18-17 82 15-76-43 55 12-52-33 39 9-36-25 24 2c-24-17-40-30-52-60z" fill="url(#pine-top)"/>
+                <path d="M112 176l52-10m144 10-52-10" fill="none" stroke="#73a56c" stroke-width="2" opacity=".38"/>
+              </g>
+              <g class="branch-tier tier-middle">
+                <path d="M180 130c-17 36-42 56-77 78l38-5-58 36 62-10-76 43 89-17-18 20 40 20 40-20-18-20 89 17-76-43 62 10-58-36 38 5c-35-22-60-42-77-78z" fill="url(#pine-mid)"/>
+                <path d="M85 270l71-15m188 15-71-15" fill="none" stroke="#5c9660" stroke-width="2" opacity=".33"/>
+              </g>
+              <g class="branch-tier tier-lower">
+                <path d="M180 214c-20 42-50 67-96 94l53-7-74 43 83-14-91 51 105-19-19 25 39 21 39-21-19-25 105 19-91-51 83 14-74-43 53 7c-46-27-76-52-96-94z" fill="url(#pine-low)"/>
+                <path d="M55 369l105-19m200 19-105-19" fill="none" stroke="#4c8756" stroke-width="2" opacity=".3"/>
+              </g>
+              <g class="branch-tier tier-base">
+                <path d="M180 308c-22 44-56 70-105 96l63-7-83 43 99-14-72 34 98 3 98-3-72-34 99 14-83-43 63 7c-49-26-83-52-105-96z" fill="#103b2d"/>
+                <path d="M58 440l104-13m196 13-104-13" fill="none" stroke="#46794d" stroke-width="2" opacity=".28"/>
+              </g>
+            </svg>
+            <div class="tree-star-wrap">
+              <button class="tree-star" id="tree-star" type="button" aria-label="Make the Christmas tree star shine brighter">★</button>
+            </div>
+            <div class="tree-lights" id="tree-lights" aria-label="Clickable tree ornaments"></div>
+            <div class="tree-caption"><span>✦</span> wishes grow here <span>✦</span></div>
+          </div>
+        </section>
+
+        <div class="sleigh-flight" aria-hidden="true">
+          <img class="sleigh-art" src="assets/santa-sleigh.png" alt="" width="616" height="334">
+        </div>
+
+        <section class="lower-scene" aria-label="Christmas surprises">
+          <div class="ground-glow" aria-hidden="true"></div>
+          <div class="lantern lantern-left" aria-hidden="true"><span></span></div>
+          <div class="lantern lantern-right" aria-hidden="true"><span></span></div>
+          <div class="candy-cane cane-one" aria-hidden="true"></div>
+          <div class="candy-cane cane-two" aria-hidden="true"></div>
+          <div class="gift-area">
+            <div class="gift-heading"><span>✧</span> A few little surprises <span>✧</span></div>
+            <div class="gifts">
+              <button class="gift gift-red" type="button" data-gift="A moment of cozy: warm socks, a favorite story, and nowhere else to be." aria-label="Open the red Christmas gift">
+                <span class="gift-bow"></span><span class="gift-lid"></span><span class="gift-ribbon"></span><span class="gift-box"></span>
+              </button>
+              <button class="gift gift-gold" type="button" data-gift="A little reminder: the kindest things you do are the magic people remember." aria-label="Open the golden Christmas gift">
+                <span class="gift-bow"></span><span class="gift-lid"></span><span class="gift-ribbon"></span><span class="gift-box"></span>
+              </button>
+              <button class="gift gift-green" type="button" data-gift="Your surprise: one fresh beginning, wrapped up in possibility. Make it a lovely one." aria-label="Open the green Christmas gift">
+                <span class="gift-bow"></span><span class="gift-lid"></span><span class="gift-ribbon"></span><span class="gift-box"></span>
+              </button>
+            </div>
+            <p class="gift-message" id="gift-message" aria-live="polite">Tap a present to unwrap a little joy.</p>
+          </div>
+          <footer class="footer">Made By VIKKY<span>✦</span></footer>
+        </section>
+      </main>
+      <audio id="background-music" src="vidssave.com Christmas Instrumental Ringtone __ Jingle Bell instrumental Ringtone __ New Creation 128KBPS.mp3" autoplay loop preload="auto" hidden></audio>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>

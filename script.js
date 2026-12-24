@@ -14,11 +14,19 @@
   const wishMessage = document.querySelector("#wish-message");
   const giftMessage = document.querySelector("#gift-message");
   const toast = document.querySelector("#toast");
+  const backgroundMusic = document.querySelector("#background-music");
 
   let snowflakes = [];
   let particles = [];
   let animationFrame = 0;
   let toastTimer;
+
+  function startBackgroundMusic() {
+    backgroundMusic.volume = 0.35;
+    backgroundMusic.play().catch(() => {});
+  }
+
+  startBackgroundMusic();
 
   const random = (min, max) => Math.random() * (max - min) + min;
 
